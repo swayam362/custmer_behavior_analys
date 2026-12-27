@@ -1,140 +1,168 @@
-# Customer Behavior Analytics | End-to-End Data Analytics Project
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
+# End-to-End Customer Behavior Analytics
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black)
 
-This project demonstrates an end-to-end data analytics workflow, transforming raw customer shopping data into meaningful business insights using **Python, SQL, PostgreSQL and Power BI**.
+## 1. Project Overview
 
-The primary objective is to understand customer purchasing behavior, identify sales trends, evaluate product performance and support data-driven business decisions through an interactive dashboard.
+An end-to-end data analytics project that transforms 3,900 customer shopping records into meaningful business insights using Python, PostgreSQL, SQL and Power BI. The project connects data preparation, exploratory analysis, database querying and interactive business intelligence reporting.
 
-## Business Problem
+## 2. Business Problem Statement
 
-How can a retail business leverage customer shopping data to better understand purchasing patterns, improve customer engagement and optimize sales strategies?
+Retail businesses need to understand customer preferences, purchasing behavior and subscription patterns to improve customer engagement and sales performance. This project explores these factors to support evidence-based business decisions.
 
-This project addresses this problem by combining data analytics, customer segmentation and business intelligence.
+## 3. Project Objectives
 
-## Dataset
+- Analyze customer demographics and purchasing patterns.
+- Evaluate revenue across product categories and age groups.
+- Examine subscription behavior and discount usage.
+- Monitor business KPIs through interactive visualizations.
+- Identify opportunities for customer segmentation and targeted marketing.
 
-The dataset consists of **3,900 customer records**, covering:
+## 4. Dataset Description
 
-- Customer demographics: age, gender and location.
-- Purchasing behavior: purchase amount, frequency and previous purchases.
-- Product categories: Clothing, Accessories, Footwear and Outerwear.
-- Customer engagement: subscription status and review ratings.
-- Shopping preferences: discounts, payment methods and seasons.
+The dataset contains **3,900 customer records** across four product categories: Accessories, Clothing, Footwear and Outerwear.
 
-## Technology Stack
+| Data dimension | Example fields |
+|---|---|
+| Customer demographics | Customer ID, age, gender, location |
+| Shopping behavior | Item purchased, category, purchase amount, previous purchases |
+| Product preferences | Size, color, season |
+| Customer engagement | Subscription status, review rating, purchase frequency |
+| Transaction attributes | Payment method, discount applied |
 
-| Technology | Application |
+Dataset source: [Add original dataset link]
+
+## 5. Technologies and Tools Used
+
+| Technology | Purpose |
 |---|---|
 | Python | Data processing and analysis |
-| Pandas | Data cleaning and transformation |
-| Jupyter Notebook | Exploratory Data Analysis |
-| PostgreSQL | Database management |
-| SQL | Business analysis and data querying |
-| Power BI | Dashboard and data visualization |
-| GitHub | Documentation and version control |
+| Pandas | Data cleaning, transformation and EDA |
+| Jupyter Notebook | Interactive analysis and documentation |
+| PostgreSQL | Relational database storage |
+| SQL | Business queries and data aggregation |
+| Power BI | Interactive dashboards and KPI reporting |
+| GitHub | Project documentation and version control |
 
-## Project Workflow
+## 6. End-to-End Project Workflow
 
-**Raw Dataset → Data Cleaning → Exploratory Data Analysis → PostgreSQL → SQL Analysis → Power BI Dashboard → Business Insights**
+```mermaid
+flowchart TD
+    A[Raw Customer Dataset] --> B[Python and Pandas]
+    B --> C[Data Cleaning and EDA]
+    C --> D[PostgreSQL Database]
+    D --> E[SQL Business Analysis]
+    E --> F[Power BI Dashboard]
+    F --> G[Business Insights and Recommendations]
+```
 
-### 1. Data Preparation — Python
+## 7. Data Cleaning and Preparation
 
-- Explored and understood the dataset.
-- Checked missing values and data inconsistencies.
-- Performed data cleaning and transformation.
-- Created customer age groups for segmentation.
-- Prepared structured data for further analysis.
+The data preparation workflow covers:
 
-### 2. Business Analysis — SQL
+- Inspecting dataset structure, data types and summary statistics.
+- Checking missing values, duplicate records and inconsistent entries.
+- Standardizing column names and preparing data for SQL analysis.
+- Creating analytical features such as age groups.
+- Preparing structured customer data for PostgreSQL and Power BI.
 
-Used PostgreSQL and SQL to analyze:
+## 8. SQL Business Analysis
 
-- Revenue across customer segments.
-- Product category performance.
-- Customer purchasing patterns.
-- Subscription and non-subscription behavior.
-- Discount usage and customer preferences.
-- Customer demographics and purchase frequency.
+SQL analysis focuses on revenue aggregation, customer segmentation, subscription behavior and product performance.
 
-### 3. Data Visualization — Power BI
+Example query: calculate total purchase revenue by category.
 
-Developed an interactive dashboard to visualize customer behavior and business performance.
+```sql
+SELECT category,
+       SUM(purchase_amount) AS total_revenue,
+       COUNT(*) AS purchase_records
+FROM public.customer
+GROUP BY category
+ORDER BY total_revenue DESC;
+```
 
-The dashboard includes:
+Other business questions include:
 
-- Total number of customers.
-- Average purchase amount.
-- Average customer review rating.
-- Revenue by product category.
-- Sales by age group.
-- Subscription distribution.
-- Interactive filters and visualizations.
+- Which age groups contribute the most revenue?
+- How does spending differ between subscribers and non-subscribers?
+- Which categories attract the most purchases?
+- How do discount usage and purchase frequency vary across customer segments?
 
-## Dashboard Preview
+## 9. Power BI Dashboard
 
-*Add your Power BI dashboard screenshot here.*
+The interactive dashboard presents customer behavior and sales performance through KPIs, category-level charts, age-group comparisons and subscription analysis.
 
-## Business Value
+Key metrics include customer count, average purchase amount, average review rating, purchase revenue and purchase record count.
 
-The analysis helps businesses:
+<!-- Replace the path below with the actual dashboard screenshot path. -->
+![Customer Behavior Analytics Dashboard](images/dashboard.png)
 
-- Identify high-performing product categories.
-- Understand customer spending habits.
-- Develop targeted marketing strategies.
-- Evaluate subscription and discount programs.
-- Identify opportunities to improve customer engagement.
-- Support informed, data-driven decision-making.
+## 10. Key Business Insights
 
-## Key Business Insights
+The analysis is designed to identify the following findings. Replace the placeholders with verified SQL or dashboard results before publishing.
 
-The project explores the relationship between customer demographics, purchasing behavior, product preferences and subscription status.
+| Analysis | Verified finding |
+|---|---|
+| Highest-revenue category | [Category and revenue] |
+| Leading age group by revenue | [Age group and revenue] |
+| Subscription behavior | [Subscriber share and spending comparison] |
+| Customer satisfaction | [Average rating and relevant pattern] |
+| Discount usage | [Observed discount-related spending pattern] |
 
-Specific findings can be derived from the SQL queries and interactive dashboard to support business recommendations.
+## 11. Business Recommendations
 
-## Skills Demonstrated
+Potential recommendations to validate against the analytical results:
 
-- Data Analytics and Business Intelligence
-- Exploratory Data Analysis (EDA)
-- Data Cleaning and Transformation
-- SQL and Database Management
-- Customer Segmentation
-- KPI Analysis and Reporting
-- Interactive Dashboard Development
-- Data Visualization and Storytelling
-- Analytical Thinking and Problem-Solving
-- Business Understanding
+- Prioritize marketing and inventory planning for high-performing product categories.
+- Develop targeted campaigns for customer segments with strong purchase activity.
+- Evaluate subscription incentives to improve customer engagement.
+- Assess discount effectiveness before expanding promotional campaigns.
+- Investigate low-rated products to identify improvement opportunities.
 
-## How to Run the Project
+These recommendations are conditional on the observed data; descriptive analysis alone does not establish causation.
 
-1. Clone or download this repository.
-2. Open the Python notebook in Jupyter Notebook.
-3. Install the required Python libraries.
-4. Configure the PostgreSQL database connection.
-5. Execute the data preparation and SQL queries.
-6. Open the Power BI dashboard and refresh the data source.
+## 12. Project Structure
 
-## Future Enhancements
+Suggested repository structure — update filenames to match the actual uploaded files.
 
-- Predictive customer behavior analysis.
-- Automated data processing pipelines.
-- Advanced customer segmentation.
-- Customer retention and churn prediction.
-- Automated dashboard refreshes.
+```text
+customer-behavior-analytics/
+├── data/
+│   └── customer_shopping_behavior.csv
+├── notebooks/
+│   └── customer_behavior_analysis.ipynb
+├── sql/
+│   └── customer_analysis.sql
+├── dashboard/
+│   └── customer_behavior.pbix
+├── images/
+│   └── dashboard.png
+└── README.md
+```
 
-## Conclusion
+## 13. How to Run the Project
 
-This project showcases the practical application of data analytics and business intelligence to solve retail business problems. It demonstrates the ability to transform raw data into actionable insights by integrating Python, SQL, database management and interactive visualization.
+1. Clone the repository using its actual GitHub URL.
+2. Install Python, Jupyter Notebook, Pandas and the PostgreSQL database driver used by the notebook.
+3. Open the analysis notebook and update the dataset path.
+4. Create a PostgreSQL database and configure the notebook connection using local credentials. Do not commit passwords to GitHub.
+5. Run the notebook and load the prepared data into the database.
+6. Execute the SQL queries using pgAdmin or another PostgreSQL client.
+7. Open the `.pbix` file in Power BI Desktop, update the data source credentials and refresh the dashboard.
 
-## Author
+## 14. Skills Demonstrated
 
-**Swayam Dattatray Jadhav**
+Data Analytics · Exploratory Data Analysis (EDA) · Data Cleaning · Data Transformation · SQL · PostgreSQL · Python · Pandas · Business Intelligence · Power BI · Data Visualization · KPI Reporting · Customer Segmentation · Business Analysis · Analytical Thinking · Problem-Solving · Data Storytelling
 
-B.Tech — Computer Science and Engineering
+## 15. Future Enhancements
 
-Passionate about Data Analytics, Business Intelligence, Software Development and Data-Driven Problem-Solving.
+- Automate data ingestion and transformation.
+- Introduce RFM segmentation if transaction history supports it.
+- Explore predictive analytics for customer retention.
+- Implement scheduled dashboard refreshes.
+- Incorporate cost data to evaluate profitability and promotion effectiveness.
+
+## 16. Conclusion
+
+This project demonstrates an integrated approach to customer behavior analytics, combining Python-based data preparation, SQL-driven business analysis and Power BI visualization. It illustrates how structured data can be translated into understandable business metrics and evidence-based recommendations.
